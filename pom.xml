@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>github.hacimertgokhan</groupId>
+    <artifactId>m1-test</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>github</id>
+            <url>https://maven.pkg.github.com/hacimertgokhan/m1</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <!-- İşte senin kütüphanen! -->
+        <dependency>
+            <groupId>io.github.hacimertgokhan</groupId>
+            <artifactId>m1</artifactId>
+            <version>0.1.0-SNAPSHOT</version> <!-- En son yayınladığın SNAPSHOT versiyonu -->
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Diğer pluginlerin burada kalabilir -->
+
+            <!-- JAR dosyasını oluştururken ek yapılandırmalar yapmak için Shade Plugin'i kullanıyoruz -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.5.1</version> <!-- Güncel bir versiyon kullan -->
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <transformers>
+                                <!-- Bu transformer, META-INF/services/java.sql.Driver dosyasını oluşturur -->
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                            </transformers>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
